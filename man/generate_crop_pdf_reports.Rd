@@ -6,7 +6,8 @@
 \usage{
 generate_crop_pdf_reports(
   data,
-  output_dir = "Chemical X Visualizations",
+  chemical_name = "Chemical X",
+  output_dir = paste0(chemical_name, " Visualizations"),
   min_n = 5
 )
 }

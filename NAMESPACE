@@ -3,12 +3,11 @@
 S3method(base::summary,chemical_residue_data)
 export(Clean_Chemical_Data)
 export(Cleaned_standardized_data_as_s3)
-export(Normalized_Residue_Data_Summary)
 export(generate_crop_pdf_reports)
 export(generate_decline_plots)
 export(import_chemical_data)
 export(standardize_crop_names)
-export(summary_chemical_residue_data)
+export(summary_normalized_s3_data)
 import(ggplot2)
 import(patchwork)
 importFrom(dplyr,
