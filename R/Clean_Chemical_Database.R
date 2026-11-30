@@ -33,7 +33,7 @@ Clean_Chemical_Data <- function(
   
   data_subset <- data %>%
     dplyr::filter(
-      Form..Type != "Control",
+      tolower(trimws(Form..Type)) != "control",
       Appl..Rate != "",
       Rpt.Conc.SE != ""
     ) %>%
@@ -50,14 +50,12 @@ Clean_Chemical_Data <- function(
       Appl..Rate.UOM = dplyr::case_when(
         Appl..Rate.UOM == "g ai/ha" ~ "Kg ai/ha",
         Appl..Rate.UOM == "lb ai/acre" ~ "Kg ai/ha",
+        Appl..Rate.UOM == "Kg ae/ha" ~ "Kg ai/ha",
         TRUE ~ Appl..Rate.UOM
       ),
       
-      #Give seasonal application rate
-      Seasonal.Appl..Rate = dplyr::case_when(
-        No..of.Trt.s. == 2 ~ Appl..Rate * 2,
-        TRUE ~ Appl..Rate
-      )
+    # Give seasonal application rate
+    Seasonal.Appl..Rate = Appl..Rate * No..of.Trt.s.
     ) %>%
     
     # Combine Crop and Commodity
