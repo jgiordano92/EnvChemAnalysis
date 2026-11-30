@@ -1,7 +1,8 @@
 #' Import Environmental Chemical Data
 #' Imports a CSV file containing environmental chemical information
-#' @param file Path to the CSV file
-#' @return A data frame containing the imported chemical data.
+#' @param file - A path to the input CSV file
+#' @return - A dataframe containing the imported chemical data
+#' @example see chemical_database.csv under "Data" 
 #' @export
 
 import_chemical_data <- function(file) {
