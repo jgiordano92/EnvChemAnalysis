@@ -23,7 +23,13 @@
 #' @export
 
 
-Clean_Chemical_Data <- function(data) {
+Clean_Chemical_Data <- function(
+    data,
+    metabolite_factors = c(
+      "Derivative A" = 2.00,
+      "Derivative B" = 1.78
+    )
+) {
   
   data_subset <- data %>%
     dplyr::filter(
@@ -116,10 +122,9 @@ Clean_Chemical_Data <- function(data) {
     # Convert uncensored derivative concentrations to parent equivalents
     dplyr::mutate(
       Rpt.Conc.SE = dplyr::case_when(
-        Analyte == "Derivative A" & !Censored ~
-          Rpt.Conc.SE * 2.00,
-        Analyte == "Derivative B" & !Censored ~
-          Rpt.Conc.SE * 1.78,
+        !Censored &
+          Analyte %in% names(metabolite_factors) ~
+          Rpt.Conc.SE * unname(metabolite_factors[Analyte]),
         TRUE ~ Rpt.Conc.SE
       )
     ) %>%
@@ -127,10 +132,8 @@ Clean_Chemical_Data <- function(data) {
     # Update analyte names
     dplyr::mutate(
       Analyte = dplyr::case_when(
-        Analyte == "Derivative A" ~
-          "Derivative A (parent equivalent)",
-        Analyte == "Derivative B" ~
-          "Derivative B (parent equivalent)",
+        Analyte %in% names (metabolite_factors) ~
+          paste0(Analyte, " (parent equivalents)"),
         TRUE ~ Analyte
       )
     ) %>%
