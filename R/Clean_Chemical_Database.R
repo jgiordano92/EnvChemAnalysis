@@ -37,24 +37,7 @@ Clean_Chemical_Data <- function(
       Appl..Rate != "",
       Rpt.Conc.SE != ""
     ) %>%
-    
-    #Convert country to Continent
-    dplyr::mutate(
-      TSite.Continent = dplyr::case_when(
-        TSite.Country %in% c("Brazil", "Argentina") ~ "South America",
-        TSite.Country == "United States" ~ "North America",
-        TSite.Country == "South Africa" ~ "Africa",
-        TSite.Country %in% c(
-          "Belgium",
-          "France",
-          "Germany",
-          "Greece",
-          "Italy",
-          "Spain"
-        ) ~ "Europe",
-        TRUE ~ TSite.Country
-      )
-    ) %>%
+
     
     #Convert all units of application rate to kg ai/ha
     dplyr::mutate(
@@ -153,7 +136,7 @@ Clean_Chemical_Data <- function(
       ) %>%
     
     dplyr::select(
-      TSite.Continent,
+      TSite.Country,
       Form..Type,
       Analyte,
       Trial.Trt.ID,

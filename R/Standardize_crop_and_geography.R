@@ -15,8 +15,36 @@
 #' @export
 
 standardize_crop_names <- function(data) {
-  
+
   data <- data %>%
+    
+    # Standardize country names into continents
+    dplyr::mutate(
+      TSite.Continent = dplyr::case_when(
+        
+        TSite.Country %in% c("Brazil", "Argentina") ~
+          "South America",
+        
+        TSite.Country == "United States" ~
+          "North America",
+        
+        TSite.Country == "South Africa" ~
+          "Africa",
+        
+        TSite.Country %in% c(
+          "Belgium",
+          "France",
+          "Germany",
+          "Greece",
+          "Italy",
+          "Spain"
+        ) ~ "Europe",
+        
+        TRUE ~ TSite.Country
+      )
+    ) %>%
+  
+  # Standardize crop names
     dplyr::mutate(
       Crop.Standard = dplyr::case_when(
         
@@ -181,6 +209,13 @@ standardize_crop_names <- function(data) {
         
       )
     )
+  
+  cat("\nUnique Tsite.Country values:\n")
+  print(sort(unique(data$TSite.Country)))
+  
+  cat("\nUnique Tsite.Continent values:\n")
+  print(sort(unique(data$TSite.Continent)))
+  
   cat("\nUnique Crop.Fraction values:\n")
   print(sort(unique(data$Crop.Fraction)))
   
