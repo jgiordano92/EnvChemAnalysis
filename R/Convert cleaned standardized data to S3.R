@@ -25,8 +25,6 @@ Cleaned_standardized_data_as_s3 <- function(data) {
     "No..of.Trt.s.",
     "Seasonal.Appl..Rate",
     "Rpt.Conc.SE",
-    "Rpt.Conc.SE.Original",
-    "Censored",
     "DAT..d",
     "Normalized.Residue"
   )
@@ -58,11 +56,6 @@ Cleaned_standardized_data_as_s3 <- function(data) {
     if (!is.numeric(data[[col]])) {
       stop(col, " must be numeric.")
     }
-  }
-  
-  # Validate logical column
-  if (!is.logical(data$Censored)) {
-    stop("Censored must be logical.")
   }
   
   # Assign S3 class

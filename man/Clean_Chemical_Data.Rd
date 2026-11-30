@@ -4,10 +4,7 @@
 \alias{Clean_Chemical_Data}
 \title{Clean Chemical Data}
 \usage{
-Clean_Chemical_Data(
-  data,
-  metabolite_factors = c(`Derivative A` = 2, `Derivative B` = 1.78)
-)
+Clean_Chemical_Data(data, chemical_name = "Parent Chemical")
 }
 \arguments{
 \item{data}{A dataframe containing chemical residue study data.}

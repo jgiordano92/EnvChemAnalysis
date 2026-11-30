@@ -2,7 +2,7 @@
 % Please edit documentation in R/Crop_Residue_Visualization.R
 \name{generate_crop_pdf_reports}
 \alias{generate_crop_pdf_reports}
-\title{Visualize Residue Results per standardized crop per each of the three analytes}
+\title{Visualize Residue Results per standardized crop.}
 \usage{
 generate_crop_pdf_reports(
   data,
@@ -14,14 +14,13 @@ generate_crop_pdf_reports(
 \arguments{
 \item{data}{standardized residue dataset.}
 
-\item{output_dir}{directory where visualizations.}
+\item{output_dir}{directory where visualizations are saved.}
 
-\item{min_n}{minimum observations required for a crop-analyte
-combination to be plotted.}
+\item{min_n}{minimum observations required for a crop to be plotted.}
 }
 \value{
-various graphs
+Various PDF reports, one per crop.
 }
 \description{
-Visualize Residue Results per standardized crop per each of the three analytes
+Visualize Residue Results per standardized crop.
 }

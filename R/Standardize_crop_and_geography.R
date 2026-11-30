@@ -210,17 +210,17 @@ standardize_crop_names <- function(data) {
       )
     )
   
-  cat("\nUnique Tsite.Country values:\n")
-  print(sort(unique(data$TSite.Country)))
+  data %>%
+    dplyr::filter(is.na(TSite.Continent)) %>%
+    dplyr::distinct(TSite.Country) %>%
+    dplyr::arrange(TSite.Country) %>%
+    print(n = Inf)
   
-  cat("\nUnique Tsite.Continent values:\n")
-  print(sort(unique(data$TSite.Continent)))
-  
-  cat("\nUnique Crop.Fraction values:\n")
-  print(sort(unique(data$Crop.Fraction)))
-  
-  cat("\nUnique Crop.Standard values:\n")
-  print(sort(unique(data$Crop.Standard)))
+  data %>%
+    dplyr::filter(is.na(Crop.Standard)) %>%
+    dplyr::distinct(Crop.Fraction) %>%
+    dplyr::arrange(Crop.Fraction) %>%
+    print(n = Inf)
   
   return(data)
   

@@ -25,15 +25,13 @@
 
 Clean_Chemical_Data <- function(
     data,
-    metabolite_factors = c(
-      "Derivative A" = 2.00,
-      "Derivative B" = 1.78
-    )
+    chemical_name = "Parent Chemical"
 ) {
   
   data_subset <- data %>%
     dplyr::filter(
       tolower(trimws(Form..Type)) != "control",
+      tolower(trimws(Analyte)) == tolower(chemical_name),
       Appl..Rate != "",
       Rpt.Conc.SE != ""
     ) %>%
@@ -77,60 +75,26 @@ Clean_Chemical_Data <- function(
       )
     ) %>%
     
-    # Preserve uncensored residue concentrations
-    dplyr::mutate(
-      Rpt.Conc.SE.Original = Rpt.Conc.SE
-    ) %>%
-    
-    # Identify censored residue concentrations
-    dplyr::mutate(
-      Censored = grepl("<", Rpt.Conc.SE) |
-        Rpt.Conc.SE == "ND"
-    ) %>%
-    
-    # Convert concentrations to numeric values
     dplyr::mutate(
       Rpt.Conc.SE = dplyr::case_when(
         Rpt.Conc.SE == "ND" ~
-          suppressWarnings(as.numeric(gsub("^<", "", LOD))),
+          as.numeric(LOD),
         grepl("<", Rpt.Conc.SE) ~
-          suppressWarnings(as.numeric(gsub("^<", "", Rpt.Conc.SE))),
+          as.numeric(sub("<", "", Rpt.Conc.SE)),
+        
         TRUE ~
-          suppressWarnings(as.numeric(Rpt.Conc.SE))
-      )
-    ) %>%
-    
-    # Convert uncensored derivative concentrations to parent equivalents
-    dplyr::mutate(
-      Rpt.Conc.SE = dplyr::case_when(
-        !Censored &
-          Analyte %in% names(metabolite_factors) ~
-          Rpt.Conc.SE * unname(metabolite_factors[Analyte]),
-        TRUE ~ Rpt.Conc.SE
-      )
-    ) %>%
-    
-    # Update analyte names
-    dplyr::mutate(
-      Analyte = dplyr::case_when(
-        Analyte %in% names (metabolite_factors) ~
-          paste0(Analyte, " (parent equivalents)"),
-        TRUE ~ Analyte
+          as.numeric(Rpt.Conc.SE)
       )
     ) %>%
     
     # Calculate residue normalized to 2.0 kg ai/ha
     dplyr::mutate(
-      Normalized.Residue = dplyr::case_when(
-        Censored == FALSE ~
-          round((2.0 / Seasonal.Appl..Rate) * Rpt.Conc.SE,3),
-        TRUE ~ Rpt.Conc.SE
-      )
+      Normalized.Residue = round((2.0 / Seasonal.Appl..Rate) * Rpt.Conc.SE,3),
     ) %>%
     
     # Convert DAT to numeric
       dplyr::mutate(
-        DAT..d = suppressWarnings(as.numeric(DAT..d))
+        DAT..d = as.numeric(DAT..d)
       ) %>%
     
     dplyr::select(
@@ -145,10 +109,7 @@ Clean_Chemical_Data <- function(
       No..of.Trt.s.,
       Seasonal.Appl..Rate,
       Rpt.Conc.SE,
-      Rpt.Conc.SE.Original,
-      Censored,
       DAT..d,
-      LOD,
       Normalized.Residue
     )
 }
