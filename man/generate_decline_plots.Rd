@@ -4,7 +4,11 @@
 \alias{generate_decline_plots}
 \title{Generate "decline" plots and anlysis (compare DAT to residue concentration when more than one harvest was performed in the trial)}
 \usage{
-generate_decline_plots(data, output_dir = "Decline Curves")
+generate_decline_plots(
+  data,
+  chemical_name = "Your Chemical",
+  output_dir = paste0(chemical_name, " Decline Curves")
+)
 }
 \arguments{
 \item{data}{Residue dataset, cleaned and crop name standardized}

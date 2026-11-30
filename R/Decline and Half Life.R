@@ -13,7 +13,8 @@
 #' @export
 generate_decline_plots <- function(
     data,
-    output_dir = "Decline Curves"
+    chemical_name = "Your Chemical",
+    output_dir = paste0(chemical_name, " Decline Curves")
 ) {
   
   if (!dir.exists(output_dir)) {
