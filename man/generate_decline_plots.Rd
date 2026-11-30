@@ -2,7 +2,7 @@
 % Please edit documentation in R/Decline and Half Life.R
 \name{generate_decline_plots}
 \alias{generate_decline_plots}
-\title{Generate "decline" plots and anlysis (compare DAT to residue concentration when more than one harvest was performed in the trial)}
+\title{Generate decline plots and simple SFO degradation metrics}
 \usage{
 generate_decline_plots(
   data,
@@ -11,11 +11,17 @@ generate_decline_plots(
 )
 }
 \arguments{
-\item{data}{Residue dataset, cleaned and crop name standardized}
+\item{data}{Residue dataset, cleaned and standardized}
 
-\item{output_dir}{decline graphs. Divided by crop, up to 8 graphs per page}
+\item{chemical_name}{Chemical name for output folder}
+
+\item{output_dir}{Output directory}
 }
 \description{
-Find the decline trials - trials with same Trial.Trt.ID and Crop.Standard, but variable DATs
-Create curve plot for each decline trial (DAT on x axis, residue on y axis)
+Finds trials with multiple DAT observations and creates
+decline curves for each analyte. For each curve, calculates:
+  - SFO k
+  - SFO DT50
+  - SFO AIC
+  - R²
 }
