@@ -40,6 +40,7 @@ Clean_Chemical_Data <- function(
     chemical_name = "Parent Chemical"
 ) {
   
+  #Filter out unwanted rows
   data_subset <- data %>%
     dplyr::filter(
       tolower(trimws(Form..Type)) != "control",

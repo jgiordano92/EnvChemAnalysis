@@ -1,16 +1,23 @@
-#' Standardize Crop Names
-#'
-#' Standardizes crop names, combining crops with synonymous names in database and resolve spelling
-#' differences and formatting differences
+#' Standardizes crop names and geography.
 #' 
-#' @param data A data frame containing a Crop.Fraction column.
+#' Combines crops with synonymous names in database and resolve spelling and formatting differences.
+#' 
+#' Consolidates countries into continets, as is standard for the field
+#' 
+#' NOTE: TO BE UPDATED FOR ADDITIONAL CROP.FRACTION AND COUNTRIES, AS NEEDED
+#' 
+#' @param data A data frame containing a Crop.Fraction column and a TSite.Country column
 #'
-#' @return A data frame with an added Crop.Standard column
-#' with the standardized crop names.
+#' @return A data frame with an added Crop.Standard column with the standardized crop names and a TSite.Continent column with the continent names
 #'
-#' @details
-#' New standardization rules can be added by including additional
-#' grepl() conditions within dplyr::case_when()
+#' @examples
+#' example_data <- data.frame(
+#'   TSite.Country = c("Brazil", "France"),
+#'   Crop.Fraction = c("Maize Grain", "soya bean seed")
+#' )
+#'
+#' standardize_crop_names(example_data)
+#' 
 #'
 #' @export
 
@@ -18,7 +25,7 @@ standardize_crop_names <- function(data) {
 
   data <- data %>%
     
-    # Standardize country names into continents
+    # Consolidate country names into continents
     dplyr::mutate(
       TSite.Continent = dplyr::case_when(
         
@@ -209,19 +216,7 @@ standardize_crop_names <- function(data) {
         
       )
     )
-  
-  data %>%
-    dplyr::filter(is.na(TSite.Continent)) %>%
-    dplyr::distinct(TSite.Country) %>%
-    dplyr::arrange(TSite.Country) %>%
-    print(n = Inf)
-  
-  data %>%
-    dplyr::filter(is.na(Crop.Standard)) %>%
-    dplyr::distinct(Crop.Fraction) %>%
-    dplyr::arrange(Crop.Fraction) %>%
-    print(n = Inf)
-  
+
   return(data)
   
 }
