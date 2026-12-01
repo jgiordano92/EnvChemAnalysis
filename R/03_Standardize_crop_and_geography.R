@@ -6,11 +6,12 @@
 #' 
 #' NOTE: TO BE UPDATED FOR ADDITIONAL CROP.FRACTION AND COUNTRIES, AS NEEDED
 #' 
-#' @param data A data frame containing a Crop.Fraction column and a TSite.Country column
+#' @param data The output of 02_clean_chemical_database
 #'
 #' @return A data frame with an added Crop.Standard column with the standardized crop names and a TSite.Continent column with the continent names
 #'
 #' @examples
+#' #Example shows how data within a data frame is modified when passed through this function
 #' example_data <- data.frame(
 #'   TSite.Country = c("Brazil", "France"),
 #'   Crop.Fraction = c("Maize Grain", "soya bean seed")

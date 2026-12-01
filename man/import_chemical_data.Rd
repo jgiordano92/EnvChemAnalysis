@@ -2,8 +2,7 @@
 % Please edit documentation in R/01_Import_Chemical_Database.R
 \name{import_chemical_data}
 \alias{import_chemical_data}
-\title{Import Environmental Chemical Data
-Imports a CSV file containing environmental chemical information}
+\title{Imports a CSV file containing environmental chemical information}
 \usage{
 import_chemical_data(file)
 }
@@ -14,7 +13,6 @@ import_chemical_data(file)
 - A dataframe containing the imported chemical data
 }
 \description{
-Import Environmental Chemical Data
 Imports a CSV file containing environmental chemical information
 }
 \examples{

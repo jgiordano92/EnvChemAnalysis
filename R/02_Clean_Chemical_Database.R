@@ -1,6 +1,5 @@
-#' Clean Chemical Data
-
-#' @param data A dataframe containing chemical residue study data.
+#' Cleans the imported environmental chemical dataset
+#' @param data The output of 01_import_chemical_database
 #'
 #' @return a new dataframe with the following changes:
 #' 

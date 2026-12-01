@@ -2,12 +2,12 @@
 % Please edit documentation in R/02_Clean_Chemical_Database.R
 \name{Clean_Chemical_Data}
 \alias{Clean_Chemical_Data}
-\title{Clean Chemical Data}
+\title{Cleans the imported environmental chemical dataset}
 \usage{
 Clean_Chemical_Data(data, chemical_name = "Parent Chemical")
 }
 \arguments{
-\item{data}{A dataframe containing chemical residue study data.}
+\item{data}{The output of 01_import_chemical_database}
 }
 \value{
 a new dataframe with the following changes:
@@ -23,7 +23,7 @@ Adds normalized residue concentration to a seasonal application rate of 2.0 kg a
 Filters out columns with information not needed for summary and visualization
 }
 \description{
-Clean Chemical Data
+Cleans the imported environmental chemical dataset
 }
 \examples{
 # This example is specifically to demonstrate the unit conversion component of this cleaning step:

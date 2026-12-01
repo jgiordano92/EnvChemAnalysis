@@ -1,4 +1,3 @@
-#' Import Environmental Chemical Data
 #' Imports a CSV file containing environmental chemical information
 #' @param file - A path to the input CSV file
 #' @return - A dataframe containing the imported chemical data
