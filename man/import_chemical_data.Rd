@@ -17,3 +17,8 @@ import_chemical_data(file)
 Import Environmental Chemical Data
 Imports a CSV file containing environmental chemical information
 }
+\examples{
+write.csv(iris, "example.csv", row.names = FALSE)
+imported_data <- import_chemical_data("example.csv")
+head(imported_data)
+}
