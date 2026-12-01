@@ -1,24 +1,33 @@
-#' Calculates summary statistics from cleaned normalized residue
-#' Grouped by Crop.Standard and Analyte.
-#' Exports to a CSV file.
+#' Calculates summary statistics for each crop from cleaned normalized residue as S3. Exports to a CSV file.
 #'
-#' @param object A chemical_residue_data object.
+#' @param data The output of 04_Assign_S3
 #' @param file Name or path of the CSV file to export.
-#' @param ... Additional arguments.
 #'
-#' @return A dataframe containing summary statistics.
+#' @return A dataframe containing summary statistics (n, min, 25th percentile, 50th percentile, 75th percentile, max, and SD) for each crop based on a normalized application rate of 2.0 kg ai/ha.
 #'
+#' @examples
+#' # To show summary statistics on a small dataset
+#' example_data <- data.frame(
+#'   Crop.Standard = c("Wheat Grain", "Wheat Grain",
+#'                    "Maize Grain", "Maize Grain"),
+#'   Normalized.Residue = c(0.12, 0.18, 0.25, 0.30)
+#' )
+#'
+#' summary_normalized_s3_data(
+#'   example_data,
+#'   file = tempfile(fileext = ".csv")
+#' )
+#' 
 #' @export
-#' @exportS3Method base::summary chemical_residue_data
 
 summary_normalized_s3_data <- function(
     object,
-    file = "S3_Normalized_Residue_Summary.csv",
+    file = "Residue_Summary_by_Crop_Normalized_App_Rate.csv",
     ...
 ) {
 
   summary_data <- object %>%
-    dplyr::group_by(Crop.Standard, Analyte) %>%
+    dplyr::group_by(Crop.Standard) %>%
     dplyr::summarise(
       
       N = sum(!is.na(Normalized.Residue)),
@@ -77,7 +86,7 @@ summary_normalized_s3_data <- function(
   )
   
   message(
-    "Summary statistics saved to: ",
+    "Saved to: ",
     file
   )
 
