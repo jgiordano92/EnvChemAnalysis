@@ -1,14 +1,14 @@
 #' Give several graphs for each crop from the cleaned, standardized, S3 dataframe
 #'
-#' @param data output of 04_assign_S3
-#' @param output_dir directory where visualizations are saved.
-#' @param min_n minimum observations required for a crop to be plotted.
+#' @param data Output of 04_Assign_S3
+#' @param output_dir Directory where visualizations are saved.
+#' @param min_n Minimum observations required for a crop to be plotted.
 #'
 #' @return Various PDF reports. When sample size criteria are met, each crop will have:
-#' -Single applicaion rate vs residue scatterplot (not normalized)
-#' -Seasonal application rate vs residue scatterplot (not normalized)
-#' -Harvest interval vs residue scatterplot (normalized)
-#' -Method of application vs residue box plot (normalized)
+#' -Single application rate vs residue scatter plot (not normalized residue)
+#' -Seasonal application rate vs residue scatter plot (not normalized residue)
+#' -Harvest interval vs residue scatter plot (normalized residue)
+#' -Method of application vs residue box plot (normalized residue)
 #' -Geography vs residue box plot (normalized residue)
 #' -Formulation type vs residue box plot (normalized residue)
 #' 
@@ -16,7 +16,8 @@
 #' @import patchwork
 #'
 #'@examples
-#' # Example shows visualization of scatterplot with application rate and residue 
+#' # Example shows visualization of scatter plot with application rate and residue 
+#' 
 #' example_df <- data.frame(
 #'   Appl..Rate = c(0.5, 1.0, 1.5, 2.0),
 #'   Rpt.Conc.SE = c(0.12, 0.28, 0.45, 0.61)
