@@ -22,6 +22,7 @@ A dataframe containing summary statistics (n, min, 25th percentile, 50th percent
 Calculates summary statistics for each crop from cleaned normalized residue as S3. Exports to a CSV file.
 }
 \examples{
+# To show summary statistics on a small dataset
 example_data <- data.frame(
   Crop.Standard = c("Wheat Grain", "Wheat Grain",
                    "Maize Grain", "Maize Grain"),
