@@ -11,18 +11,19 @@ summary_normalized_s3_data(
 )
 }
 \arguments{
-\item{file}{Name or path of the CSV file to export.}
+\item{file}{CSV file to export.}
 
 \item{data}{The output of 04_Assign_S3}
 }
 \value{
-A dataframe containing summary statistics (n, min, 25th percentile, 50th percentile, 75th percentile, max, and SD) for each crop based on a normalized application rate of 2.0 kg ai/ha.
+A dataframe containing summary statistics (i.e., n, min, 25th percentile, 50th percentile, 75th percentile, max, and SD) for each crop based on a normalized application rate of 2.0 kg ai/ha.
 }
 \description{
 Calculates summary statistics for each crop from cleaned normalized residue as S3. Exports to a CSV file.
 }
 \examples{
 # To show summary statistics on a small dataset
+
 example_data <- data.frame(
   Crop.Standard = c("Wheat Grain", "Wheat Grain",
                    "Maize Grain", "Maize Grain"),
