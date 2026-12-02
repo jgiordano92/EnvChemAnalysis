@@ -1,28 +1,26 @@
-#' Standardizes crop names and geography.
+#' Standardizes crop names and geography. NOTE: TO BE UPDATED FOR ADDITIONAL CROP.FRACTION AND COUNTRIES, AS NEEDED
 #' 
-#' Combines crops with synonymous names in database and resolve spelling and formatting differences.
-#' 
-#' Consolidates countries into continets, as is standard for the field
-#' 
-#' NOTE: TO BE UPDATED FOR ADDITIONAL CROP.FRACTION AND COUNTRIES, AS NEEDED
-#' 
-#' @param data The output of 02_clean_chemical_database
+#' @param data The output of 02_Clean_Chemical_Database
 #'
 #' @return A data frame with an added Crop.Standard column with the standardized crop names and a TSite.Continent column with the continent names
 #'
+#' Combines crops with synonymous names in database and resolve spelling and formatting differences.
+#' Consolidates countries into continents, as is standard for the field
+#' 
 #' @examples
-#' #Example shows how data within a data frame is modified when passed through this function
+#' 
+#' # Example shows how data within a data frame is modified when passed through this function
+#' 
 #' example_data <- data.frame(
 #'   TSite.Country = c("Brazil", "France"),
 #'   Crop.Fraction = c("Maize Grain", "soya bean seed")
 #' )
 #'
-#' standardize_crop_names(example_data)
+#' standardize_names(example_data)
 #' 
-#'
 #' @export
 
-standardize_crop_names <- function(data) {
+standardize_names <- function(data) {
 
   data <- data %>%
     
