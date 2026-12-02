@@ -17,8 +17,11 @@ Converts the cleaned dataset into an S3 object.
 }
 \examples{
 # To show how class is changing when passed through function
+
 x <- data.frame(Value = c(1, 2))
 class(x)
+
+# Add S3 class and compare to original
 x_2 <- Cleaned_standardized_data_as_s3(x)
 class(x_2)
 
