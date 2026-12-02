@@ -10,7 +10,7 @@ This package is capable of analyzing, summarizing, and visualizing large dataset
 
 The package has 6 parts:
 
-01_Import the database
+01_Import the database 
 02_Clean the database
   Optimized functionality for later analysis steps
 03_Standardize the crop names and convert country to continent
