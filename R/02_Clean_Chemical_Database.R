@@ -1,7 +1,8 @@
 #' Cleans the imported environmental chemical dataset
-#' @param data The output of 01_import_chemical_database
+#' 
+#' @param data The output of 01_Import_Chemical_Database
 #'
-#' @return a new dataframe with the following changes:
+#' @return A new dataframe with the following changes:
 #' 
 #' Filters out rows with control data, rows with data on metabolites, and rows that don't have the necessary application rate or residue concentration data
 #' Gives all application rate units in kg ai/ha, including unit conversion where necessary
@@ -9,11 +10,13 @@
 #' Combines crop and commodity into new column (Crop.Fraction)
 #' Combines Trial ID and Treatment number into new column (unique trial ID)
 #' Simplifies application method into "Foliar" or "Soil"
-#' Changes residue value of <xxx residue to xxx for calculation purposes. Changes residue values of "ND" (i.e., non-detectable) to the numerical value of the LOD (i.e., the LOD)
+#' Changes residue value of <xxx residue to xxx for calculation purposes. Changes residue values of "ND" (i.e., non-detectable) to the numerical value of the LOD (i.e., the limit of detection)
 #' Adds normalized residue concentration to a seasonal application rate of 2.0 kg ai/ha
-#' Filters out columns with information not needed for summary and visualization
+#' Filters out columns not needed for summary and visualization
+#' 
 #' @examples
 #' # This example is specifically to demonstrate the unit conversion component of this cleaning step:
+#' 
 #' example_data <- data.frame(
 #'   Appl..Rate = c(1500, 1400, 1.25),
 #'   Appl..Rate.UOM = c("g ai/ha", "lb ai/acre", "kg ai/ha")
@@ -33,13 +36,12 @@
 #'
 #' @export
 
-
 Clean_Chemical_Data <- function(
     data,
     chemical_name = "Parent Chemical"
 ) {
   
-  #Filter out unwanted rows
+  # Filter out unwanted rows
   data_subset <- data %>%
     dplyr::filter(
       tolower(trimws(Form..Type)) != "control",
@@ -49,7 +51,7 @@ Clean_Chemical_Data <- function(
     ) %>%
 
     
-    #Convert all units of application rate to kg ai/ha
+    # Converts all units of application rate to kg ai/ha
     dplyr::mutate(
       Appl..Rate = dplyr::case_when(
         Appl..Rate.UOM == "g ai/ha" ~ Appl..Rate / 1000,
@@ -64,21 +66,21 @@ Clean_Chemical_Data <- function(
         TRUE ~ Appl..Rate.UOM
       ),
       
-    # Give seasonal application rate
+    # Gives seasonal application rate
     Seasonal.Appl..Rate = Appl..Rate * No..of.Trt.s.
     ) %>%
     
-    # Combine Crop and Commodity
+    # Combines crop and commodity
     dplyr::mutate(
       Crop.Fraction = paste(Crop, Commodity, sep = " ")
     ) %>%
     
-    # Combine Trial ID and Trt Num
+    # Combines Trial ID and Trt Num
     dplyr::mutate(
       Trial.Trt.ID = paste(Trial.ID, Trt.Num, sep = ".")
     ) %>%
     
-    #Categorize application method
+    # Categorizes application method
     dplyr::mutate(
       Method = dplyr::case_when(
         grepl("Foliar", Method, ignore.case = TRUE) ~ "Foliar",
@@ -87,6 +89,7 @@ Clean_Chemical_Data <- function(
       )
     ) %>%
     
+    # Replaces ND and <xxx with numeric values (ND = LOD; <xxx = xxx)
     dplyr::mutate(
       Rpt.Conc.SE = dplyr::case_when(
         Rpt.Conc.SE == "ND" ~
@@ -99,16 +102,17 @@ Clean_Chemical_Data <- function(
       )
     ) %>%
     
-    # Calculate residue normalized to 2.0 kg ai/ha
+    # Calculates residue normalized to 2.0 kg ai/ha
     dplyr::mutate(
       Normalized.Residue = round((2.0 / Seasonal.Appl..Rate) * Rpt.Conc.SE,3),
     ) %>%
     
-    # Convert DAT to numeric
+    # Converts DAT to numeric
       dplyr::mutate(
         DAT..d = as.numeric(DAT..d)
       ) %>%
     
+    # Retains only needed columns
     dplyr::select(
       TSite.Country,
       Form..Type,

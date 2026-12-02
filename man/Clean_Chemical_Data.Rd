@@ -7,10 +7,10 @@
 Clean_Chemical_Data(data, chemical_name = "Parent Chemical")
 }
 \arguments{
-\item{data}{The output of 01_import_chemical_database}
+\item{data}{The output of 01_Import_Chemical_Database}
 }
 \value{
-a new dataframe with the following changes:
+A new dataframe with the following changes:
 
 Filters out rows with control data, rows with data on metabolites, and rows that don't have the necessary application rate or residue concentration data
 Gives all application rate units in kg ai/ha, including unit conversion where necessary
@@ -18,15 +18,16 @@ Gives seasonal application rate by multiplying application rate by number of app
 Combines crop and commodity into new column (Crop.Fraction)
 Combines Trial ID and Treatment number into new column (unique trial ID)
 Simplifies application method into "Foliar" or "Soil"
-Changes residue value of <xxx residue to xxx for calculation purposes. Changes residue values of "ND" (i.e., non-detectable) to the numerical value of the LOD (i.e., the LOD)
+Changes residue value of <xxx residue to xxx for calculation purposes. Changes residue values of "ND" (i.e., non-detectable) to the numerical value of the LOD (i.e., the limit of detection)
 Adds normalized residue concentration to a seasonal application rate of 2.0 kg ai/ha
-Filters out columns with information not needed for summary and visualization
+Filters out columns not needed for summary and visualization
 }
 \description{
 Cleans the imported environmental chemical dataset
 }
 \examples{
 # This example is specifically to demonstrate the unit conversion component of this cleaning step:
+
 example_data <- data.frame(
   Appl..Rate = c(1500, 1400, 1.25),
   Appl..Rate.UOM = c("g ai/ha", "lb ai/acre", "kg ai/ha")
