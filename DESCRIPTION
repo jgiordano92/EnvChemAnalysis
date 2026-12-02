@@ -14,7 +14,6 @@ Depends:
 Imports:
   dplyr,
   ggplot2,
-  gridExtra,
   patchwork,
   magrittr
 Config/roxygen2/version: 8.1.1
