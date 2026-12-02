@@ -16,7 +16,10 @@ import_chemical_data(file)
 Imports a CSV file containing environmental chemical information
 }
 \examples{
-write.csv(iris, "example.csv", row.names = FALSE)
+# Example imports a built in R dataset
+
+write.csv(iris, "example.csv")
 imported_data <- import_chemical_data("example.csv")
 head(imported_data)
+
 }
