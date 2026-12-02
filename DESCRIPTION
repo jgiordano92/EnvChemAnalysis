@@ -5,7 +5,7 @@ Version: 1.1.0
 Date: 23-November-2026
 Author: Jack Giordano
 Maintainer: <giordanoj1@usf.edu>
-Description: An environmental chemical company uses standardized databases for each of their chemicals. This tool will read the company's database, standardize terms, unit measurements, and data format, summarizes data, and presents multiple visualizations. 
+Description: An environmental chemical company uses standardized databases for each of their chemicals. The tool will read the company's database, standardize terms, unit measurements, and data format, summarizes data, and presents multiple visualizations. 
 License: MIT + file LICENSE
 Encoding: UTF-8
 LazyData: true
