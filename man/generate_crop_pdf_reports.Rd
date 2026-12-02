@@ -6,13 +6,15 @@
 \usage{
 generate_crop_pdf_reports(
   data,
-  chemical_name = "Your Chemical",
-  output_dir = paste0(chemical_name, " Visualizations"),
+  chemical_name = "Your_Chemical",
+  output_dir = paste0(chemical_name, "_Visualizations"),
   min_n = 5
 )
 }
 \arguments{
 \item{data}{Output of 04_Assign_S3}
+
+\item{chemical_name}{The name of the chemical being assessed}
 
 \item{output_dir}{Directory where visualizations are saved.}
 

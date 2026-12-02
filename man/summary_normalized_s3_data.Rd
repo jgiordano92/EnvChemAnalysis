@@ -6,14 +6,13 @@
 \usage{
 summary_normalized_s3_data(
   object,
-  file = "Residue_Summary_by_Crop_Normalized_App_Rate.csv",
-  ...
+  file = "Residue_Summary_by_Crop_Normalized_App_Rate.csv"
 )
 }
 \arguments{
-\item{file}{CSV file to export.}
+\item{object}{The output of 04_Assign_S3}
 
-\item{data}{The output of 04_Assign_S3}
+\item{file}{CSV file to export.}
 }
 \value{
 A dataframe containing summary statistics (i.e., n, min, 25th percentile, 50th percentile, 75th percentile, max, and SD) for each crop based on a normalized application rate of 2.0 kg ai/ha.

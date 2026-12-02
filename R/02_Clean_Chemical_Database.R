@@ -2,6 +2,8 @@
 #' 
 #' @param data The output of 01_Import_Chemical_Database
 #'
+#' @param chemical_name The name of the chemical
+#' 
 #' @return A new dataframe with the following changes:
 #' 
 #' Filters out rows with control data, rows with data on metabolites, and rows that don't have the necessary application rate or residue concentration data

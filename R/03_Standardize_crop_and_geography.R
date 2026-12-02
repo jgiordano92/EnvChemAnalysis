@@ -7,6 +7,8 @@
 #' Combines crops with synonymous names in database and resolve spelling and formatting differences.
 #' Consolidates countries into continents, as is standard for the field
 #' 
+#' @importFrom magrittr %>%
+
 #' @examples
 #' 
 #' # Example shows how data within a data frame is modified when passed through this function

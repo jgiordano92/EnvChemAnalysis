@@ -8,6 +8,8 @@ Clean_Chemical_Data(data, chemical_name = "Parent Chemical")
 }
 \arguments{
 \item{data}{The output of 01_Import_Chemical_Database}
+
+\item{chemical_name}{The name of the chemical}
 }
 \value{
 A new dataframe with the following changes:

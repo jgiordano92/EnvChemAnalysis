@@ -3,7 +3,8 @@
 #' @param data Output of 04_Assign_S3
 #' @param output_dir Directory where visualizations are saved.
 #' @param min_n Minimum observations required for a crop to be plotted.
-#'
+#' @param chemical_name The name of the chemical being assessed
+#' 
 #' @return Various PDF reports. When sample size criteria are met, each crop will have:
 #' -Single application rate vs residue scatter plot (not normalized residue)
 #' -Seasonal application rate vs residue scatter plot (not normalized residue)
@@ -42,8 +43,8 @@
 
 generate_crop_pdf_reports <- function(
     data,
-    chemical_name = "Your Chemical",
-    output_dir = paste0(chemical_name, " Visualizations"),
+    chemical_name = "Your_Chemical",
+    output_dir = paste0(chemical_name, "_Visualizations"),
     min_n = 5
 ) {
   
@@ -55,6 +56,9 @@ generate_crop_pdf_reports <- function(
   crops <- sort(unique(data$Crop.Standard))
   
   for (crop in crops) {
+    
+    # Replace space with underscore for better file names
+    crop_filename <- gsub(" ", "_", crop)
     
     crop_data <- data %>%
       dplyr::filter(Crop.Standard == crop)
@@ -204,7 +208,7 @@ generate_crop_pdf_reports <- function(
     # Write out to pdf
     pdf_file <- file.path(
       output_dir,
-      paste0(crop, ".pdf")
+      paste0(crop_filename, ".pdf")
     )
     
     pdf(
