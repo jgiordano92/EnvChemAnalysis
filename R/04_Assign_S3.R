@@ -5,21 +5,33 @@
 #' @return An S3 object of the residue data
 #' 
 #' @examples
-#' # To show how class is changing when passed through function
-#' 
-#' x <- data.frame(Value = c(1, 2))
+#' @examples
+#' # To show how class changes when passed through function
+#' x <- data.frame(
+#'   Crop.Standard = c("Wheat", "Corn"),
+#'   Normalized.Residue = c(1, 2),
+#'   Method = c("Foliar", "Soil"),
+#'   TSite.Continent = c("Europe", "Asia"),
+#'   Form..Type = c("EC", "SE"),
+#'   Appl..Rate = c(1, 2),
+#'   Rpt.Conc.SE = c(1, 2),
+#'   Seasonal.Appl..Rate = c(1, 2),
+#'   DAT..d = c(30, 45)
+#' )
 #' class(x)
 #'
 #' # Add S3 class and compare to original
-#' x_2 <- Cleaned_standardized_data_as_s3(x)
+#' x_2 <- cleaned_standardized_data_as_s3(x)
 #' class(x_2)
 #' 
 #' @export
 
-Cleaned_standardized_data_as_s3 <- function(data) {
-  required <- c("Crop.Standard", "Normalized.Residue", "Method", "TSite.Continent", "Form..Type", "Appl..Rate", "Rpt.Conc.SE", "Seasonal.Appl.Rate", "DAT..d")
+cleaned_standardized_data_as_s3 <- function(data) {
+  # Ensure correct columns needed for downstream summary and visualization functions
+  required <- c("Crop.Standard", "Normalized.Residue", "Method", "TSite.Continent", "Form..Type", "Appl..Rate", "Rpt.Conc.SE", "Seasonal.Appl..Rate", "DAT..d")
   missing_cols <- setdiff(required, names(data))
   
+  # Error catching if the columns are not correct
   if (length(missing_cols) > 0) {
     stop(
       "Missing columns: ",

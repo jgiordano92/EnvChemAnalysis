@@ -1,11 +1,11 @@
 #' Give several graphs for each crop from the cleaned, standardized, S3 dataframe
 #'
 #' @param data Output of 04_Assign_S3
-#' @param output_dir Directory where visualizations are saved.
+#' @param output_dir Optional directory where visualizations are saved.
 #' @param min_n Minimum observations required for a crop to be plotted.
-#' @param chemical_name The name of the chemical being assessed
+#' @param chemical_name Optional if pdfs are created. The name of the chemical being assessed for file name
 #' 
-#' @return Various PDF reports. When sample size criteria are met, each crop will have:
+#' @return Various graphs. When sample size criteria are met, each crop will have:
 #' -Single application rate vs residue scatter plot (not normalized residue)
 #' -Seasonal application rate vs residue scatter plot (not normalized residue)
 #' -Harvest interval vs residue scatter plot (normalized residue)
@@ -41,7 +41,7 @@
 #'
 #' @export
 
-generate_crop_pdf_reports <- function(
+generate_visualizations <- function(
     data,
     chemical_name = "Your_Chemical",
     output_dir = NULL,
@@ -53,12 +53,14 @@ generate_crop_pdf_reports <- function(
   
   plot_list <- list()
   
+  # Create directory, if user chooses
   if (!is.null(output_dir)) {
     if (!dir.exists(output_dir)) {
       dir.create(output_dir, recursive = TRUE)
     }
   }
   
+  # Filter on crop
   for (crop in crops) {
     
     # Replace space with underscore for better file names
@@ -211,7 +213,7 @@ generate_crop_pdf_reports <- function(
     
     plot_list[[crop]] <- combined_plot
     
-    # Write out to pdf
+    # Write out to pdf, if chosen by user
     if (!is.null(output_dir)) {
       pdf_file <- file.path(
         output_dir,
@@ -232,6 +234,7 @@ generate_crop_pdf_reports <- function(
 
 }      
   
+  # Print to screen (default)
   if (!is.null(output_dir)) {
     message("Reports saved as: ", output_dir)
   

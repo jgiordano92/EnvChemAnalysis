@@ -38,7 +38,7 @@
 #'
 #' @export
 
-Clean_Chemical_Data <- function(
+clean_chemical_data <- function(
     data,
     chemical_name = "Parent Chemical"
 ) {
@@ -61,6 +61,7 @@ Clean_Chemical_Data <- function(
         TRUE ~ Appl..Rate
       ),
       
+      # Changes rate units. Note that in addition to the above, kg ae/ha is changed to kg ai/ha for consistency (as these are different ways to express the same unit measurement)
       Appl..Rate.UOM = dplyr::case_when(
         Appl..Rate.UOM == "g ai/ha" ~ "Kg ai/ha",
         Appl..Rate.UOM == "lb ai/acre" ~ "Kg ai/ha",
@@ -91,7 +92,7 @@ Clean_Chemical_Data <- function(
       )
     ) %>%
     
-    # Replaces ND and <xxx with numeric values (ND = LOD; <xxx = xxx)
+    # Replaces ND and <xxx with numeric values (ND = LOD; <xxx = xxx), using the "worst-case" highest possible concentration
     dplyr::mutate(
       Rpt.Conc.SE = dplyr::case_when(
         Rpt.Conc.SE == "ND" ~
