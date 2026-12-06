@@ -157,7 +157,7 @@ standardize_names <- function(data) {
         
         grepl("sorghum", Crop.Fraction, ignore.case = TRUE) &
           grepl("forage|plant material", Crop.Fraction, ignore.case = TRUE) ~
-          "Field Corn Forage",
+          "Sorghum Forage",
         
         grepl("soybean|soya bean", Crop.Fraction,ignore.case = TRUE) &
           grepl("seed|grain", Crop.Fraction, ignore.case = TRUE) ~
