@@ -1,11 +1,8 @@
-<<<<<<< HEAD
-# Environmental-Chemical-Database-Summary-and-Analysis
-=======
 # Environmental-Chemical-Database-Assessment
 
 
 This R package is developed to be used by pesticide residue scientists working from a specific data storage template.
-The example dataset has been anonymizid for proprietary reasons, but the dataset in the "Data" folder is a real dataset from my company.
+The example dataset has been anonymizid for proprietary reasons.
 This package is capable of analyzing, summarizing, and visualizing large datasets very efficiently.
 
 The package has 6 parts:
@@ -25,4 +22,4 @@ The package has 6 parts:
 AI statement:
   For steps 01 - 04, I wrote the draft code and attempted troubleshooting myself. I used Copilot to troubleshoot if I was not able to resolve bugs.
   For step 05 and 06, I used a prompt for Copilot to write the first draft. I scrutinized the code line by line to ensure it was performing the analysis how I wanted, making many revisions. I consulted AI to explain when I did not understand a line of code
->>>>>>> bf0352a (Updated description and ReadME)
+
