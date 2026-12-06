@@ -1,7 +1,7 @@
 Package: EnvChemAnalysis
 Type: Package
 Title: Environmental Chemical Database Assessment
-Version: 1.1.0
+Version: 1.1.1
 Authors@R: person("Jack", "Giordano", email = "giordanoj1@usf.edu", role = c("aut", "cre"))
 Description: Provides tools for reading and standardizing environmental chemical databases, including chemical terminology, measurement units, and data formats. Summarizes chemical data and generates visualizations to support environmental chemical analysis and half-life assessment.
 License: MIT + file LICENSE
