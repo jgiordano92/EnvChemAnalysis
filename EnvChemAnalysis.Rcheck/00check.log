@@ -1,0 +1,122 @@
+* using log directory ‘/Users/jackgiordano/Library/CloudStorage/OneDrive-UniversityofSouthFlorida/Open Source R/Environmental-Chemical-Database-Summary-and-Half-Life-Assessment/EnvChemAnalysis.Rcheck’
+* using R version 4.6.1 (2026-06-24)
+* using platform: aarch64-apple-darwin23
+* R was compiled by
+    Apple clang version 17.0.0 (clang-1700.3.19.1)
+    GNU Fortran (GCC) 14.2.0
+* running under: macOS Sequoia 15.6.1
+* using session charset: UTF-8
+* current time: 2026-12-02 20:24:52 UTC
+* checking for file ‘EnvChemAnalysis/DESCRIPTION’ ... OK
+* checking extension type ... Package
+* this is package ‘EnvChemAnalysis’ version ‘1.1.0’
+* package encoding: UTF-8
+* checking package namespace information ... OK
+* checking package dependencies ... OK
+* checking if this is a source package ... OK
+* checking if there is a namespace ... OK
+* checking for executable files ... OK
+* checking for hidden files and directories ... OK
+* checking for portable file names ... OK
+* checking for sufficient/correct file permissions ... OK
+* checking whether package ‘EnvChemAnalysis’ can be installed ... OK
+* checking installed package size ... OK
+* checking package directory ... OK
+* checking DESCRIPTION meta-information ... WARNING
+Invalid license file pointers: LICENSE
+* checking top-level files ... OK
+* checking for left-over files ... OK
+* checking index information ... OK
+* checking package subdirectories ... OK
+* checking code files for non-ASCII characters ... OK
+* checking R files for syntax errors ... OK
+* checking whether the package can be loaded ... OK
+* checking whether the package can be loaded with stated dependencies ... OK
+* checking whether the package can be unloaded cleanly ... OK
+* checking whether the namespace can be loaded with stated dependencies ... OK
+* checking whether the namespace can be unloaded cleanly ... OK
+* checking dependencies in R code ... OK
+* checking S3 generic/method consistency ... OK
+* checking replacement functions ... OK
+* checking foreign function calls ... OK
+* checking R code for possible problems ... NOTE
+Clean_Chemical_Data: no visible binding for global variable
+  ‘Form..Type’
+Clean_Chemical_Data: no visible binding for global variable ‘Analyte’
+Clean_Chemical_Data: no visible binding for global variable
+  ‘Appl..Rate’
+Clean_Chemical_Data: no visible binding for global variable
+  ‘Rpt.Conc.SE’
+Clean_Chemical_Data: no visible binding for global variable
+  ‘No..of.Trt.s.’
+Clean_Chemical_Data: no visible binding for global variable ‘Crop’
+Clean_Chemical_Data: no visible binding for global variable ‘Commodity’
+Clean_Chemical_Data: no visible binding for global variable ‘Trial.ID’
+Clean_Chemical_Data: no visible binding for global variable ‘Trt.Num’
+Clean_Chemical_Data: no visible binding for global variable
+  ‘Seasonal.Appl..Rate’
+Clean_Chemical_Data: no visible binding for global variable ‘DAT..d’
+Clean_Chemical_Data: no visible binding for global variable
+  ‘TSite.Country’
+Clean_Chemical_Data: no visible binding for global variable
+  ‘Trial.Trt.ID’
+Clean_Chemical_Data: no visible binding for global variable
+  ‘Crop.Fraction’
+Clean_Chemical_Data: no visible binding for global variable ‘Method’
+Clean_Chemical_Data: no visible binding for global variable
+  ‘Appl..Rate.UOM’
+Clean_Chemical_Data: no visible binding for global variable
+  ‘Normalized.Residue’
+generate_crop_pdf_reports: no visible binding for global variable
+  ‘Crop.Standard’
+generate_crop_pdf_reports: no visible binding for global variable
+  ‘Appl..Rate’
+generate_crop_pdf_reports: no visible binding for global variable
+  ‘Rpt.Conc.SE’
+generate_crop_pdf_reports: no visible binding for global variable
+  ‘Seasonal.Appl..Rate’
+generate_crop_pdf_reports: no visible binding for global variable
+  ‘DAT..d’
+generate_crop_pdf_reports: no visible binding for global variable
+  ‘Normalized.Residue’
+generate_crop_pdf_reports: no visible binding for global variable
+  ‘Method’
+generate_crop_pdf_reports: no visible binding for global variable
+  ‘TSite.Continent’
+generate_crop_pdf_reports: no visible binding for global variable
+  ‘Form..Type’
+generate_crop_pdf_reports: no visible global function definition for
+  ‘pdf’
+generate_crop_pdf_reports: no visible global function definition for
+  ‘dev.off’
+import_chemical_data: no visible global function definition for
+  ‘read.csv’
+summary_normalized_s3_data: no visible binding for global variable
+  ‘Crop.Standard’
+summary_normalized_s3_data: no visible binding for global variable
+  ‘Normalized.Residue’
+Undefined global functions or variables:
+  Analyte Appl..Rate Appl..Rate.UOM Commodity Crop Crop.Fraction
+  Crop.Standard DAT..d Form..Type Method No..of.Trt.s.
+  Normalized.Residue Rpt.Conc.SE Seasonal.Appl..Rate TSite.Continent
+  TSite.Country Trial.ID Trial.Trt.ID Trt.Num dev.off pdf read.csv
+Consider adding
+  importFrom("grDevices", "dev.off", "pdf")
+  importFrom("utils", "read.csv")
+to your NAMESPACE file.
+* checking Rd files ... OK
+* checking Rd metadata ... OK
+* checking Rd cross-references ... OK
+* checking for missing documentation entries ... OK
+* checking for code/documentation mismatches ... OK
+* checking Rd \usage sections ... OK
+* checking Rd contents ... OK
+* checking for unstated dependencies in examples ... OK
+* checking contents of ‘data’ directory ... OK
+* checking data for non-ASCII characters ... OK
+* checking LazyData ... OK
+* checking data for ASCII and uncompressed saves ... OK
+* checking examples ... OK
+* checking PDF version of manual ... OK
+* DONE
+Status: 1 WARNING, 1 NOTE

@@ -1,0 +1,17 @@
+Package: EnvChemAnalysis
+Type: Package
+Title: Environmental Chemical Database Summary and Half-Life Assessment
+Version: 1.1.0
+Date: 23-November-2026
+Author: Jack Giordano
+Maintainer: <giordanoj1@usf.edu>
+Description: An environmental chemical company uses standardized databases for each of their chemicals. This function will read the company's database, standardize terms, unit measurements, and data format, summarizes data, and presents multiple visualizations. 
+License: MIT + file LICENSE
+Encoding: UTF-8
+LazyData: true
+Depends: R (>= 3.5)
+Imports: dplyr, ggplot2, patchwork, magrittr
+Config/roxygen2/version: 8.1.1
+NeedsCompilation: no
+Packaged: 2026-12-02 20:24:45 UTC; jackgiordano
+Built: R 4.6.1; ; 2026-12-02 20:24:55 UTC; unix

@@ -1,0 +1,235 @@
+
+R version 4.6.1 (2026-06-24) -- "Happy Hop"
+Copyright (C) 2026 The R Foundation for Statistical Computing
+Platform: aarch64-apple-darwin23
+
+R is free software and comes with ABSOLUTELY NO WARRANTY.
+You are welcome to redistribute it under certain conditions.
+Type 'license()' or 'licence()' for distribution details.
+
+  Natural language support but running in an English locale
+
+R is a collaborative project with many contributors.
+Type 'contributors()' for more information and
+'citation()' on how to cite R or R packages in publications.
+
+Type 'demo()' for some demos, 'help()' for on-line help, or
+'help.start()' for an HTML browser interface to help.
+Type 'q()' to quit R.
+
+> pkgname <- "EnvChemAnalysis"
+> source(file.path(R.home("share"), "R", "examples-header.R"))
+> options(warn = 1)
+> library('EnvChemAnalysis')
+> 
+> base::assign(".oldSearch", base::search(), pos = 'CheckExEnv')
+> base::assign(".old_wd", base::getwd(), pos = 'CheckExEnv')
+> cleanEx()
+> nameEx("Clean_Chemical_Data")
+> ### * Clean_Chemical_Data
+> 
+> flush(stderr()); flush(stdout())
+> 
+> ### Name: Clean_Chemical_Data
+> ### Title: Cleans the imported environmental chemical dataset
+> ### Aliases: Clean_Chemical_Data
+> 
+> ### ** Examples
+> 
+> # This example is specifically to demonstrate the unit conversion component of this cleaning step:
+> 
+> example_data <- data.frame(
++   Appl..Rate = c(1500, 1400, 1.25),
++   Appl..Rate.UOM = c("g ai/ha", "lb ai/acre", "kg ai/ha")
++ )
+> 
+> example_data_cleaned <- dplyr::mutate(
++    example_data,
++      Appl..Rate = dplyr::case_when(
++        Appl..Rate.UOM == "g ai/ha" ~ Appl..Rate / 1000,
++        Appl..Rate.UOM == "lb ai/acre" ~ Appl..Rate * 1.12,
++        TRUE ~ Appl..Rate
++      ),
++      Appl..Rate.UOM = "kg ai/ha"
++    )
+> 
+> example_data_cleaned
+  Appl..Rate Appl..Rate.UOM
+1       1.50       kg ai/ha
+2    1568.00       kg ai/ha
+3       1.25       kg ai/ha
+> 
+> 
+> 
+> 
+> cleanEx()
+> nameEx("Cleaned_standardized_data_as_s3")
+> ### * Cleaned_standardized_data_as_s3
+> 
+> flush(stderr()); flush(stdout())
+> 
+> ### Name: Cleaned_standardized_data_as_s3
+> ### Title: Converts the cleaned dataset into an S3 object.
+> ### Aliases: Cleaned_standardized_data_as_s3
+> 
+> ### ** Examples
+> 
+> # To show how class is changing when passed through function
+> 
+> x <- data.frame(Value = c(1, 2))
+> class(x)
+[1] "data.frame"
+> 
+> # Add S3 class and compare to original
+> x_2 <- Cleaned_standardized_data_as_s3(x)
+> class(x_2)
+[1] "chemical_residue_data" "data.frame"           
+> 
+> 
+> 
+> 
+> cleanEx()
+> nameEx("generate_crop_pdf_reports")
+> ### * generate_crop_pdf_reports
+> 
+> flush(stderr()); flush(stdout())
+> 
+> ### Name: generate_crop_pdf_reports
+> ### Title: Give several graphs for each crop from the cleaned,
+> ###   standardized, S3 dataframe
+> ### Aliases: generate_crop_pdf_reports
+> 
+> ### ** Examples
+> 
+> # Example shows visualization of scatter plot with application rate and residue 
+> 
+> example_df <- data.frame(
++   Appl..Rate = c(0.5, 1.0, 1.5, 2.0),
++   Rpt.Conc.SE = c(0.12, 0.28, 0.45, 0.61)
++ )
+> 
+> ggplot2::ggplot(
++   example_df,
++   ggplot2::aes(
++     x = Appl..Rate,
++     y = Rpt.Conc.SE
++   )
++ ) +
++   ggplot2::geom_point(size = 3) +
++   ggplot2::labs(
++     x = "Application Rate (kg ae/ha)",
++     y = "Residue (mg/kg)",
++     title = "Example Application Rate vs Residue"
++   ) +
++   ggplot2::theme_bw()
+> 
+> 
+> 
+> 
+> cleanEx()
+> nameEx("import_chemical_data")
+> ### * import_chemical_data
+> 
+> flush(stderr()); flush(stdout())
+> 
+> ### Name: import_chemical_data
+> ### Title: Imports a CSV file containing environmental chemical information
+> ### Aliases: import_chemical_data
+> 
+> ### ** Examples
+> 
+> # Example imports a built in R dataset
+> 
+> write.csv(iris, "example.csv")
+> imported_data <- import_chemical_data("example.csv")
+> head(imported_data)
+  X Sepal.Length Sepal.Width Petal.Length Petal.Width Species
+1 1          5.1         3.5          1.4         0.2  setosa
+2 2          4.9         3.0          1.4         0.2  setosa
+3 3          4.7         3.2          1.3         0.2  setosa
+4 4          4.6         3.1          1.5         0.2  setosa
+5 5          5.0         3.6          1.4         0.2  setosa
+6 6          5.4         3.9          1.7         0.4  setosa
+> 
+> 
+> 
+> 
+> cleanEx()
+> nameEx("standardize_names")
+> ### * standardize_names
+> 
+> flush(stderr()); flush(stdout())
+> 
+> ### Name: standardize_names
+> ### Title: Standardizes crop names and geography. NOTE: TO BE UPDATED FOR
+> ###   ADDITIONAL CROP.FRACTION AND COUNTRIES, AS NEEDED
+> ### Aliases: standardize_names
+> 
+> ### ** Examples
+> 
+> 
+> # Example shows how data within a data frame is modified when passed through this function
+> 
+> example_data <- data.frame(
++   TSite.Country = c("Brazil", "France"),
++   Crop.Fraction = c("Maize Grain", "soya bean seed")
++ )
+> 
+> standardize_names(example_data)
+  TSite.Country  Crop.Fraction TSite.Continent    Crop.Standard
+1        Brazil    Maize Grain   South America Field Corn Grain
+2        France soya bean seed          Europe     Soybean Seed
+> 
+> 
+> 
+> 
+> cleanEx()
+> nameEx("summary_normalized_s3_data")
+> ### * summary_normalized_s3_data
+> 
+> flush(stderr()); flush(stdout())
+> 
+> ### Name: summary_normalized_s3_data
+> ### Title: Calculates summary statistics for each crop from cleaned
+> ###   normalized residue as S3. Exports to a CSV file.
+> ### Aliases: summary_normalized_s3_data
+> 
+> ### ** Examples
+> 
+> # To show summary statistics on a small dataset
+> 
+> example_data <- data.frame(
++   Crop.Standard = c("Wheat Grain", "Wheat Grain",
++                    "Maize Grain", "Maize Grain"),
++   Normalized.Residue = c(0.12, 0.18, 0.25, 0.30)
++ )
+> 
+> summary_normalized_s3_data(
++   example_data,
++   file = tempfile(fileext = ".csv")
++ )
+Saved to: /var/folders/c3/7qhwnpsd7gdbqb0q1ww53f140000gn/T//RtmprmppXP/file965253f7258.csv
+# A tibble: 2 × 8
+  Crop.Standard     N   Min   P25 Median   P75   Max     SD
+  <chr>         <int> <dbl> <dbl>  <dbl> <dbl> <dbl>  <dbl>
+1 Maize Grain       2  0.25 0.262  0.275 0.288  0.3  0.0354
+2 Wheat Grain       2  0.12 0.135  0.15  0.165  0.18 0.0424
+> 
+> 
+> 
+> 
+> ### * <FOOTER>
+> ###
+> cleanEx()
+> options(digits = 7L)
+> base::cat("Time elapsed: ", proc.time() - base::get("ptime", pos = 'CheckExEnv'),"\n")
+Time elapsed:  0.377 0.017 0.403 0 0 
+> grDevices::dev.off()
+null device 
+          1 
+> ###
+> ### Local variables: ***
+> ### mode: outline-minor ***
+> ### outline-regexp: "\\(> \\)?### [*]+" ***
+> ### End: ***
+> quit('no')
