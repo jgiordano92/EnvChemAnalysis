@@ -5,9 +5,11 @@ This R package is developed to be used by pesticide residue scientists working f
 The example dataset has been anonymizid for proprietary reasons.
 This package is capable of analyzing, summarizing, and visualizing large datasets very efficiently.
 
+Install: devtools::install_github("jgiordano92/EnvChemAnalysis")
+
 The package has 6 parts:
 
-01_Import the database 
+01_Import the database
 02_Clean the database
   Optimized functionality for later analysis steps
 03_Standardize the crop names and convert country to continent

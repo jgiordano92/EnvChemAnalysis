@@ -5,7 +5,6 @@
 #' @return An S3 object of the residue data
 #' 
 #' @examples
-#' @examples
 #' # To show how class changes when passed through function
 #' x <- data.frame(
 #'   Crop.Standard = c("Wheat", "Corn"),
