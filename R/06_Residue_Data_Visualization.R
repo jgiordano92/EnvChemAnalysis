@@ -44,16 +44,20 @@
 generate_crop_pdf_reports <- function(
     data,
     chemical_name = "Your_Chemical",
-    output_dir = paste0(chemical_name, "_Visualizations"),
+    output_dir = NULL,
     min_n = 5
 ) {
-  
-  if (!dir.exists(output_dir)) {
-    dir.create(output_dir, recursive = TRUE)
-  }
-  
+
   # Sort by crop
   crops <- sort(unique(data$Crop.Standard))
+  
+  plot_list <- list()
+  
+  if (!is.null(output_dir)) {
+    if (!dir.exists(output_dir)) {
+      dir.create(output_dir, recursive = TRUE)
+    }
+  }
   
   for (crop in crops) {
     
@@ -205,13 +209,16 @@ generate_crop_pdf_reports <- function(
         title = title_text
       )
     
-    # Write out to pdf
-    pdf_file <- file.path(
-      output_dir,
-      paste0(crop_filename, ".pdf")
-    )
+    plot_list[[crop]] <- combined_plot
     
-    pdf(
+    # Write out to pdf
+    if (!is.null(output_dir)) {
+      pdf_file <- file.path(
+        output_dir,
+        paste0(crop_filename, ".pdf")
+      )
+    
+    grDevices::pdf(
       pdf_file,
       width = 14,
       height = 10
@@ -219,13 +226,16 @@ generate_crop_pdf_reports <- function(
     
     print(combined_plot)
     
-    dev.off()
+    grDevices::dev.off()
     
   }
+
+}      
   
-  message(
-    "Reports saved as: ",
-    output_dir
-  )
+  if (!is.null(output_dir)) {
+    message("Reports saved as: ", output_dir)
   
+  }
+  
+  return(plot_list)
 }

@@ -17,6 +17,18 @@
 #' @export
 
 Cleaned_standardized_data_as_s3 <- function(data) {
+  required <- c("Crop.Standard", "Normalized.Residue", "Method", "TSite.Continent", "Form..Type", "Appl..Rate", "Rpt.Conc.SE", "Seasonal.Appl.Rate", "DAT..d")
+  missing_cols <- setdiff(required, names(data))
+  
+  if (length(missing_cols) > 0) {
+    stop(
+      "Missing columns: ",
+      paste(missing_cols, collapse = ", "),
+      ". Run Clean_Chemical_Data and standardize_names() first."
+    )
+  }
+  
   class(data) <- c("chemical_residue_data", class(data))
-  data
+  
+  return(data)
 }

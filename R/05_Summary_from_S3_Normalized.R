@@ -21,83 +21,25 @@
 #' 
 #' @export
 
-summary_normalized_s3_data <- function(
-    object,
-    file = "Residue_Summary_by_Crop_Normalized_App_Rate.csv"
-) {
-
-  # Group by crop
-  summary_data <- object %>%
+summary.s3_data <- function(object, file = NULL, ...) {
+  stats_by_crop <- data.frame(Crop.Standard = object$Crop.Standard,
+      Residue = object$Normalized.Residue) %>%
     dplyr::group_by(Crop.Standard) %>%
     dplyr::summarise(
-      
-      # Finds N (skips NA values)
-      N = sum(!is.na(Normalized.Residue)),
-      
-      # Finds minimum, rounded to 4 decimal places, excluding NA
-      Min = round(
-        min(Normalized.Residue, na.rm = TRUE),
-        4
-      ),
-      
-      # Finds 25th percentile, rounded to 4 decimal places, excluding NA
-      P25 = round(
-        stats::quantile(
-          Normalized.Residue,
-          probs = 0.25,
-          na.rm = TRUE
-        ),
-        4
-      ),
-      
-      # Finds median, rounded to 4 decimal places, excluding NA
-      Median = round(
-        stats::median(
-          Normalized.Residue,
-          na.rm = TRUE
-        ),
-        4
-      ),
-      
-      # Finds 75th percenile, rounded to 4 decimal places, excluding NA
-      P75 = round(
-        stats::quantile(
-          Normalized.Residue,
-          probs = 0.75,
-          na.rm = TRUE
-        ),
-        4
-      ),
-      
-      # Finds maximum, rounded to 4 decimal places, excluding NA
-      Max = round(
-        max(Normalized.Residue, na.rm = TRUE),
-        4
-      ),
-      
-      # Finds stdev, rounded to 4 decimal places, excluding NA
-      SD = round(
-        stats::sd(
-          Normalized.Residue,
-          na.rm = TRUE
-        ),
-        4
-      ),
-      
+      N = sum(!is.na(Residue)),
+      Min = min(Residue, na.rm = TRUE),
+      P25 = stats::quantile(Residue, 0.25, na.rm = TRUE),
+      Median = stats::median(Residue, na.rm = TRUE),
+      P75 = stats::quantile(Residue, 0.75, na.rm = TRUE),
+      Max = max(Residue, na.rm = TRUE),
+      SD = stats::sd(Residue, na.rm = TRUE),
       .groups = "drop"
-    )
-  
-  # Writes to CSV
-  utils::write.csv(
-    summary_data,
-    file = file,
-    row.names = FALSE
-  )
-  
-  message(
-    "Saved to: ",
-    file
-  )
-
-  return(summary_data)
+    ) %>%
+    dplyr::mutate(dplyr::across(Min:SD, ~ round(.x, 4)))
+  # Write a file only when the user asks for one
+  if (!is.null(file)) {
+    utils::write.csv(stats_by_crop, file, row.names = FALSE)
+    message("Saved to: ", file)
   }
+  return(stats_by_crop)
+}

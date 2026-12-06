@@ -7,7 +7,7 @@
 generate_crop_pdf_reports(
   data,
   chemical_name = "Your_Chemical",
-  output_dir = paste0(chemical_name, "_Visualizations"),
+  output_dir = NULL,
   min_n = 5
 )
 }
